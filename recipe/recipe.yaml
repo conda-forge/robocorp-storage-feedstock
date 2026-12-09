@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robocorp-storage
+  version: "1.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robocorp-storage/robocorp_storage-${{ version }}.tar.gz
+  sha256: 014470f2b9872c1a5784a0dab663c06f66a06c3aa48b64648c626dc376de9645
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - cp ${{ RECIPE_DIR }}/README.md ${{ SRC_DIR }}/README.md
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - requests >=2.28.2
+    - tenacity >=8.0.1
+    - typing-extensions >=4.5.0,<5.0.0
+
+tests:
+  - python:
+      imports:
+        - robocorp.storage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Robocorp Asset Storage library
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/robo/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
